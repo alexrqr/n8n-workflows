@@ -1,0 +1,594 @@
+{
+  "updatedAt": "2026-05-26T22:12:24.873Z",
+  "createdAt": "2026-05-26T18:17:00.951Z",
+  "id": "0JuJlo3q8kKmDal7",
+  "name": "ExcelDataToGeminiAndEmail",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "22d09263-fc85-4284-8d77-2bf5ec55cfe1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ffb8dc88-1450-49ff-8a59-de461c871ffb",
+              "name": "message",
+              "value": "Primer flujo en n8n",
+              "type": "string"
+            },
+            {
+              "id": "d10e6e95-f748-4340-9229-cbcbb9756fae",
+              "name": "subject",
+              "value": "jeanalexromero200@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "9cc2be5e-9cf2-429e-9170-c550d48a6885",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0f39de8d-7b2f-4292-bad6-6e034d18a1d4",
+              "name": "message",
+              "value": "={{ $json.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "ab042265-931d-4acb-af0b-d0b040312963",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc",
+          "mode": "list",
+          "cachedResultName": "Hoja de cálculo sin título",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        0
+      ],
+      "id": "093de1f1-5c20-45b7-a8b0-30823c549c85",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bAY1FynZ1fpdOk5i",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc",
+          "mode": "list",
+          "cachedResultName": "Hoja de cálculo sin título",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "75",
+            "category_id": "1",
+            "supplier_id": "125",
+            "name": "test_75",
+            "slug": "test_75",
+            "description": "Prueba escritura nueva columna 75",
+            "price": "12.63",
+            "original_price": "15.36",
+            "stock": "15",
+            "min_stock": "5",
+            "sku": "TEST-75",
+            "active": "true",
+            "featured": "true"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "category_id",
+              "displayName": "category_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "supplier_id",
+              "displayName": "supplier_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "slug",
+              "displayName": "slug",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_price",
+              "displayName": "original_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "stock",
+              "displayName": "stock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "min_stock",
+              "displayName": "min_stock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sku",
+              "displayName": "sku",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "images",
+              "displayName": "images",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "active",
+              "displayName": "active",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "featured",
+              "displayName": "featured",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "50baef8e-76b3-439b-8a11-af4a4cd96eb2",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bAY1FynZ1fpdOk5i",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        832,
+        0
+      ],
+      "id": "649ea6b6-6daa-447e-8c8d-d545652efd2d",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "sendTo": "systemtestweb@gmail.com",
+        "subject": "Análisis automático de inventario",
+        "message": "=<h1>📊 Reporte Inteligente</h1>\n\n<p>{{ $('Basic LLM Chain').item.json.text }}</p>\n\n<img src=\"{{ $json.chartUrl }}\" />",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2112,
+        304
+      ],
+      "id": "416f4aad-78c1-4cd3-bf6e-4c36b7af4217",
+      "name": "Send a message",
+      "webhookId": "72da44eb-0b07-4e17-b98b-cbdce4d6c498",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "AZkMCcQTNi8mqFXB",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc",
+          "mode": "list",
+          "cachedResultName": "Hoja de cálculo sin título",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/178qYGMrGXb5Uim1D_2DSo3vYoT5Hhvwyj2rY-SCcdvc/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "7925e1c4-9da7-40cb-b7e4-160a26267d2a",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bAY1FynZ1fpdOk5i",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1616,
+        416
+      ],
+      "id": "49ed01d7-cf74-49fd-9ac9-0413050edf5b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "A63gqG2VaTD7m2B2",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analiza TODOS los productos del inventario.\n\nDatos:\n{{ JSON.stringify($json.productos) }}\n\nGenera:\n1. Resumen ejecutivo\n2. Productos críticos\n3. Productos con más stock\n4. Productos con menos stock\n5. Recomendaciones estratégicas",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1616,
+        224
+      ],
+      "id": "0450965b-bccd-4f8a-9912-51d7b70b9a6a",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "jsCode": "const productos = items.map(item => item.json);\n\nreturn [\n  {\n    json: {\n      productos: productos\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        0
+      ],
+      "id": "ef3e31e4-a9cb-4497-a924-fe50bce89ce9",
+      "name": "Genera 1 SOLO JSON de toda la data del excel"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8b843df0-50b3-445c-a2fe-72ff3ee71543",
+              "name": "chartUrl",
+              "value": "={{\n'https://quickchart.io/chart?c=' + encodeURIComponent(JSON.stringify({\n  type: 'bar',\n  data: {\n    labels: $('Genera 1 SOLO JSON de toda la data del excel').item.json.productos.map(p => p.producto),\n    datasets: [{\n      label: 'Stock',\n      data: $('Genera 1 SOLO JSON de toda la data del excel').item.json.productos.map(p => p.stock),\n      backgroundColor: '#36A2EB'\n    }]\n  }\n}))\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1968,
+        224
+      ],
+      "id": "05f1e7ae-4d64-42ef-a0a0-86ec436c7451",
+      "name": "Edit Fields2"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Genera 1 SOLO JSON de toda la data del excel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Genera 1 SOLO JSON de toda la data del excel": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "4f7d79ee-3768-4cb7-9d9d-cd8d8ad627d8",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-05-26T18:17:00.957Z",
+      "createdAt": "2026-05-26T18:17:00.957Z",
+      "role": "workflow:owner",
+      "workflowId": "0JuJlo3q8kKmDal7",
+      "projectId": "YYSzeTNwurI5J3ht"
+    }
+  ],
+  "activeVersion": null,
+  "tags": []
+}
